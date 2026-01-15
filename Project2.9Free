@@ -1,0 +1,338 @@
+-- Polerinas Project 2.9 - ULTRA YATAY KÜÇÜK MOBİL MEGA GUI | 74+ BUTON TAM EKLİ | MEGA GÜÇLÜ 9999x EXECUTOR DESTEKLİ ⚡
+-- Tüm bölümler, rainbow/neon çizgiler, animasyonlar, tam mobil + sürükleyici + kaydırma desteği!
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local CoreGui = game:GetService("CoreGui")
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "PolerinasProject29"
+ScreenGui.Parent = CoreGui
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ScreenGui.ResetOnSpawn = false
+
+-- Ana Yatay Küçük Frame (daha geniş canvas için)
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(10, 10, 20)
+MainFrame.BorderSizePixel = 0
+MainFrame.Position = UDim2.new(0.5, -380, 0.94, -100)
+MainFrame.Size = UDim2.new(0, 760, 0, 170)
+MainFrame.Active = true
+MainFrame.Draggable = true
+
+-- Üst Bar
+local TopBar = Instance.new("Frame")
+TopBar.Name = "TopBar"
+TopBar.Parent = MainFrame
+TopBar.BackgroundColor3 = Color3.fromRGB(0, 90, 255)
+TopBar.BorderSizePixel = 0
+TopBar.Size = UDim2.new(1, 0, 0, 38)
+
+local Title = Instance.new("TextLabel")
+Title.Parent = TopBar
+Title.BackgroundTransparency = 1
+Title.Size = UDim2.new(1, -60, 1, 0)
+Title.Position = UDim2.new(0, 12, 0, 0)
+Title.Font = Enum.Font.GothamBold
+Title.Text = "Polerinas Project 2.9"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextScaled = true
+Title.TextXAlignment = Enum.TextXAlignment.Left
+
+local CloseBtn = Instance.new("TextButton")
+CloseBtn.Parent = TopBar
+CloseBtn.BackgroundColor3 = Color3.fromRGB(170, 0, 0)
+CloseBtn.BorderSizePixel = 0
+CloseBtn.Position = UDim2.new(1, -55, 0, 0)
+CloseBtn.Size = UDim2.new(0, 55, 0, 38)
+CloseBtn.Font = Enum.Font.GothamBold
+CloseBtn.Text = "X"
+CloseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseBtn.TextScaled = true
+
+-- Yatay ScrollFrame (çok çok geniş)
+local ScrollFrame = Instance.new("ScrollingFrame")
+ScrollFrame.Parent = MainFrame
+ScrollFrame.BackgroundTransparency = 1
+ScrollFrame.BorderSizePixel = 0
+ScrollFrame.Position = UDim2.new(0, 6, 0, 42)
+ScrollFrame.Size = UDim2.new(1, -12, 0, 122)
+ScrollFrame.CanvasSize = UDim2.new(0, 16000, 0, 0)
+ScrollFrame.ScrollBarThickness = 10
+ScrollFrame.ScrollBarImageColor3 = Color3.fromRGB(0, 160, 255)
+ScrollFrame.ScrollingDirection = Enum.ScrollingDirection.X
+
+local UIList = Instance.new("UIListLayout")
+UIList.Parent = ScrollFrame
+UIList.SortOrder = Enum.SortOrder.LayoutOrder
+UIList.Padding = UDim.new(0, 14)
+UIList.FillDirection = Enum.FillDirection.Horizontal
+UIList.HorizontalAlignment = Enum.HorizontalAlignment.Left
+UIList.VerticalAlignment = Enum.VerticalAlignment.Center
+
+-- Rainbow Fonksiyon
+local function Rainbow()
+    local h = tick() % 7 / 7
+    return Color3.fromHSV(h, 1, 1)
+end
+
+-- Tween Fonksiyonu
+local function Tween(obj, props, t)
+    TweenService:Create(obj, TweenInfo.new(t or 0.2, Enum.EasingStyle.Quint), props):Play()
+end
+
+-- Buton Efekt
+local function BtnEffect(b)
+    Tween(b, {Size = UDim2.new(0, 108, 0, 95)}, 0.07)
+    wait(0.07)
+    Tween(b, {Size = UDim2.new(0, 118, 0, 105)}, 0.07)
+end
+
+-- Buton Oluşturma
+local function CreateButton(name, url, rainbowAnim)
+    local btn = Instance.new("TextButton")
+    btn.Parent = ScrollFrame
+    btn.BackgroundColor3 = rainbowAnim and Rainbow() or Color3.fromRGB(0, 110, 255)
+    btn.BorderSizePixel = 0
+    btn.Size = UDim2.new(0, 118, 0, 105)
+    btn.Font = Enum.Font.GothamSemibold
+    btn.Text = name
+    btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    btn.TextScaled = true
+    btn.TextWrapped = true
+    
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 18)
+    corner.Parent = btn
+    
+    local stroke = Instance.new("UIStroke")
+    stroke.Color = Color3.fromRGB(255, 255, 255)
+    stroke.Thickness = 2.2
+    stroke.Transparency = 0.4
+    stroke.Parent = btn
+    
+    if rainbowAnim then
+        spawn(function()
+            while btn.Parent do
+                btn.BackgroundColor3 = Rainbow()
+                wait(0.05)
+            end
+        end)
+    end
+    
+    btn.MouseButton1Click:Connect(function()
+        BtnEffect(btn)
+        loadstring(game:HttpGet(url, true))()
+    end)
+    
+    return btn
+end
+
+-- TÜM 74 BUTON EKLENDİ (tam liste)
+
+CreateButton("T1ROS (R6)", "https://pastebin.com/raw/s6PLKvLg")
+CreateButton("Suspended", "https://pastebin.com/raw/9eHN54uD")
+CreateButton("bombX", "https://pastebin.com/raw/xc4a6WLc")
+CreateButton("Gojo", "https://pastebin.com/raw/aTPhjDg6")
+CreateButton("🛹", "https://pastebin.com/raw/eAAFhgWQ")
+CreateButton("☀️", "https://pastebin.com/raw/eEk5pDuq")
+CreateButton("rain", "https://pastebin.com/raw/TkK71r8S")
+CreateButton("g00by flag", "https://pastebin.com/raw/AFqLf3ch")
+CreateButton("MUTKZ", "https://pastebin.com/raw/iFsK8Ch8")
+CreateButton("Tiktok Emote v2", "https://rawscripts.net/raw/Universal-Script-Polerinas-Tiktok-Emote-v2-83764")
+CreateButton("Habibi Dummy", "https://rawscripts.net/raw/Universal-Script-Polerinas-Habibi-DummyTXT-83763")
+CreateButton("POLARİNAS HUB V2", "https://rawscripts.net/raw/Universal-Script-Polerinas-HUBV2-83762")
+CreateButton("JET TOOLS", "https://rawscripts.net/raw/Universal-Script-Polerinas-jet-tools-83387")
+CreateButton("Türkiye map", "https://rawscripts.net/raw/Universal-Script-Polerinas-Turkey-MapTXT-83386")
+CreateButton("Polerinas Dog army", "https://rawscripts.net/raw/Universal-Script-Polerinas-Dog-Army-Work-82157")
+CreateButton("Polerinas v4", "https://rawscripts.net/raw/Universal-Script-Polerinas-V4-82652")
+CreateButton("Polerinas Tiktok emote", "https://rawscripts.net/raw/Universal-Script-Tiktok-Emote-Gui-Polerinas-68931")
+CreateButton("Polerinas realm", "https://rawscripts.net/raw/Universal-Script-Polerinas-Realm-Work-82156")
+CreateButton("Polarinas project 2.8", "https://rawscripts.net/raw/Universal-Script-POLERNAS-PROJECT-UPDATE-82898")
+
+-- Rainbow Çizgi 1
+local lineRainbow1 = Instance.new("Frame")
+lineRainbow1.Size = UDim2.new(0, 6, 0, 95)
+lineRainbow1.BackgroundTransparency = 1
+lineRainbow1.Parent = ScrollFrame
+spawn(function() while lineRainbow1.Parent do lineRainbow1.BackgroundColor3 = Rainbow() wait(0.04) end end)
+
+CreateButton("GONER 🤑", "https://rawscripts.net/raw/Universal-Script-Goner-47954")
+CreateButton("MLG GUN", "https://rawscripts.net/raw/Client-Replication-the-ss-loadstring-script-27393")
+CreateButton("Wing", "https://rawscripts.net/raw/Universal-Script-Cool-wings-38639")
+CreateButton("grab knife v4", "https://rawscripts.net/raw/Universal-Script-Grab-Knife-2020-65615")
+CreateButton("bomb vest", "https://rawscripts.net/raw/Universal-Script-Bomb-Vest-56565")
+CreateButton("bomb vest V2", "https://rawscripts.net/raw/Universal-Script-Bomb-Vest-56565")
+CreateButton("EXCAVATOR", "https://pastefy.app/q74DFYYz/raw")
+CreateButton("GLOCK", "https://rawscripts.net/raw/Universal-Script-GLOCK-TXT-85411")
+CreateButton("BALDİ", "https://rawscripts.net/raw/Universal-Script-TXT-Baldi-43318")
+CreateButton("THE SUN", "https://rawscripts.net/raw/Universal-Script-Txt-the-Sun-v2-44309")
+CreateButton("gold", "https://rawscripts.net/raw/Universal-Script-TXT-God-43319")
+CreateButton("ShotGun", "https://rawscripts.net/raw/Universal-Script-Barricade-Shotgun-Scrpit-82248")
+CreateButton("Dev uzi", "https://rawscripts.net/raw/Universal-Script-TXT-DEV-UZI-43276")
+CreateButton("THOMAS", "https://rawscripts.net/raw/Universal-Script-Thomas-The-Dank-Engine-75414")
+CreateButton("JOHN DOE FORSAKEN", "https://rawscripts.net/raw/Universal-Script-John-Doe-script-v2-58706")
+CreateButton("mr bye bye", "https://rawscripts.net/raw/Universal-Script-Mr-bye-bye-check-description-73940")
+CreateButton("Void dragon", "https://rawscripts.net/raw/Universal-Script-Void-dragon-46302")
+CreateButton("Duck man", "https://rawscripts.net/raw/Universal-Script-TXT-duck-man-43279")
+
+-- FUN Bölümü
+local funTitle = Instance.new("TextLabel")
+funTitle.Size = UDim2.new(0, 170, 0, 105)
+funTitle.BackgroundTransparency = 1
+funTitle.Text = "FUN"
+funTitle.TextColor3 = Color3.fromRGB(255, 220, 0)
+funTitle.Font = Enum.Font.GothamBlack
+funTitle.TextScaled = true
+funTitle.Parent = ScrollFrame
+
+CreateButton("Bipolerina", "https://rawscripts.net/raw/Universal-Script-Bipolaria-Lua-85632")
+CreateButton("Dominant ramake", "https://rawscripts.net/raw/Universal-Script-Best-Dominant-Executor-Remake-ig-67991")
+CreateButton("hanif", "https://rawscripts.net/raw/Universal-Script-Private-gui-by-hanif-leak-40943")
+CreateButton("Chara", "https://rawscripts.net/raw/Universal-Script-Psycho-Chara-use-an-reanimation-42989")
+CreateButton("İdzz", "https://rawscripts.net/raw/Universal-Script-idzz-morph-81657")
+CreateButton("project Greenma", "https://rawscripts.net/raw/Universal-Script-Project-Greenma-85629")
+CreateButton("SSP", "https://rawscripts.net/raw/Universal-Script-SSP-AGENT-EDITION-44093")
+CreateButton("stigma v3", "https://rawscripts.net/raw/Universal-Script-Stigma-v3-check-description-46023")
+CreateButton("RC7", "https://rawscripts.net/raw/Universal-Script-RC7-script-by-peopeargue-55556")
+CreateButton("m00pkidd", "https://rawscripts.net/raw/Universal-Script-m00pkidd-private-Gui-fanmade-by-B00GKIDZ-27372")
+CreateButton("solara", "https://rawscripts.net/raw/Universal-Script-Solara-internal-UI-V2-FANMADE-15137")
+CreateButton("PROJECT GL1TCCY KEY GL1TCCHY", "https://rawscripts.net/raw/Universal-Script-Project-GL1TCCHY-visual-54929")
+
+-- FE Bölümü
+local feTitle = Instance.new("TextLabel")
+feTitle.Size = UDim2.new(0, 170, 0, 105)
+feTitle.BackgroundTransparency = 1
+feTitle.Text = "FE"
+feTitle.TextColor3 = Color3.fromRGB(0, 255, 255)
+feTitle.Font = Enum.Font.GothamBlack
+feTitle.TextScaled = true
+feTitle.Parent = ScrollFrame
+
+CreateButton("GENESİS", "https://rawscripts.net/raw/Universal-Script-Genesis-Loader-17346", true)
+CreateButton("Gaze emote", "https://rawscripts.net/raw/Universal-Script-Gaze-emote-74592")
+CreateButton("Animation ve", "https://rawscripts.net/raw/Universal-Script-FE-animation-v2-50632")
+CreateButton("Gaze fe animation", "https://rawscripts.net/raw/Universal-Script-GAE-SIMPLIFIED-27193")
+
+-- Kırmızı Çizgi + GUİ
+local redLine = Instance.new("Frame")
+redLine.Size = UDim2.new(0, 7, 0, 95)
+redLine.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+redLine.BorderSizePixel = 0
+redLine.Parent = ScrollFrame
+
+local guiTitle = Instance.new("TextLabel")
+guiTitle.Size = UDim2.new(0, 170, 0, 105)
+guiTitle.BackgroundTransparency = 1
+guiTitle.Text = "GUİ"
+guiTitle.TextColor3 = Color3.fromRGB(255, 80, 80)
+guiTitle.Font = Enum.Font.GothamBlack
+guiTitle.TextScaled = true
+guiTitle.Parent = ScrollFrame
+
+CreateButton("SYSTEMBROKEN", "https://rawscripts.net/raw/Universal-Script-SystemBroken-New-2026-85435")
+CreateButton("OXNU", "https://rawscripts.net/raw/Universal-Script-Oxnu51-page-gui-v1-84118")
+CreateButton("AİLEZU", "https://rawscripts.net/raw/my-Gui-V2.-ailezu-Gui-V2-71272")
+CreateButton("BYTE", "https://rawscripts.net/raw/Universal-Script-byt3n1nja-gui-pocket-edition-52138")
+CreateButton("T33P", "https://rawscripts.net/raw/Universal-Script-t33pgui-pocket-61361")
+CreateButton("DECAL SPAM", "https://rawscripts.net/raw/Universal-Script-Krystal-team-ONLY-decalspam-43786")
+
+-- Yeşil Neon + ADMİN PANE
+local greenNeonLine = Instance.new("Frame")
+greenNeonLine.Size = UDim2.new(0, 7, 0, 95)
+greenNeonLine.BackgroundColor3 = Color3.fromRGB(0, 255, 140)
+greenNeonLine.BorderSizePixel = 0
+greenNeonLine.Parent = ScrollFrame
+spawn(function() while greenNeonLine.Parent do greenNeonLine.BackgroundColor3 = Color3.fromHSV((tick()%1.5)/1.5, 1, 1) wait(0.06) end end)
+
+local adminTitle = Instance.new("TextLabel")
+adminTitle.Size = UDim2.new(0, 220, 0, 105)
+adminTitle.BackgroundTransparency = 1
+adminTitle.Text = "ADMİN PANE"
+adminTitle.TextColor3 = Color3.fromRGB(0, 255, 170)
+adminTitle.Font = Enum.Font.GothamBlack
+adminTitle.TextScaled = true
+adminTitle.Parent = ScrollFrame
+
+CreateButton("SAMDEV ADMİN", "https://rawscripts.net/raw/Universal-Script-SamDev-Admin-Panel-82457")
+CreateButton("Admin untitled", "https://rawscripts.net/raw/Universal-Script-un*led-admin-83582")
+
+-- Turuncu Çizgi + Troll
+local orangeLine = Instance.new("Frame")
+orangeLine.Size = UDim2.new(0, 7, 0, 95)
+orangeLine.BackgroundColor3 = Color3.fromRGB(255, 130, 0)
+orangeLine.BorderSizePixel = 0
+orangeLine.Parent = ScrollFrame
+
+local trollTitle = Instance.new("TextLabel")
+trollTitle.Size = UDim2.new(0, 170, 0, 105)
+trollTitle.BackgroundTransparency = 1
+trollTitle.Text = "Troll"
+trollTitle.TextColor3 = Color3.fromRGB(255, 170, 0)
+trollTitle.Font = Enum.Font.GothamBlack
+trollTitle.TextScaled = true
+trollTitle.Parent = ScrollFrame
+
+CreateButton("Troll gui", "https://rawscripts.net/raw/Universal-Script-TROLL-GUI-BEST-85439")
+CreateButton("fling all", "https://rawscripts.net/raw/Universal-Script-fling-all-script-archived-44002")
+CreateButton("R6 ANİM", "https://rawscripts.net/raw/Universal-Script-Roblox-sus-script-Universal-67983")
+CreateButton("SU 1", "https://rawscripts.net/raw/Universal-Script-Sus-skript-fe-55541")
+
+-- Beyaz Çizgi + SCRİPT HUB
+local whiteLine = Instance.new("Frame")
+whiteLine.Size = UDim2.new(0, 7, 0, 95)
+whiteLine.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+whiteLine.BorderSizePixel = 0
+whiteLine.Parent = ScrollFrame
+
+local hubTitle = Instance.new("TextLabel")
+hubTitle.Size = UDim2.new(0, 200, 0, 105)
+hubTitle.BackgroundTransparency = 1
+hubTitle.Text = "SCRİPT HUB"
+hubTitle.TextColor3 = Color3.fromRGB(220, 220, 255)
+hubTitle.Font = Enum.Font.GothamBlack
+hubTitle.TextScaled = true
+hubTitle.Parent = ScrollFrame
+
+CreateButton("Anti bang", "https://rawscripts.net/raw/Universal-Script-Anti-Bang-48256")
+CreateButton("Adidas Pack", "https://rawscripts.net/raw/Universal-Script-FE-Bypass-Adidas-Community-Animation-Pack-69108")
+CreateButton("dozer", "https://pastebin.com/raw/xqBbuMQp")
+CreateButton("mario exe pro", "https://rawscripts.net/raw/Universal-Script-Mario-exe-premium-9389")
+CreateButton("fe hax", "https://rawscripts.net/raw/Universal-Script-Fe-Hax-Gui-46008")
+
+-- Siyah Çizgi + PROJECT
+local blackLine = Instance.new("Frame")
+blackLine.Size = UDim2.new(0, 7, 0, 95)
+blackLine.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+blackLine.BorderSizePixel = 0
+blackLine.Parent = ScrollFrame
+
+local projectTitle = Instance.new("TextLabel")
+projectTitle.Size = UDim2.new(0, 200, 0, 105)
+projectTitle.BackgroundTransparency = 1
+projectTitle.Text = "PROJECT"
+projectTitle.TextColor3 = Color3.fromRGB(180, 180, 255)
+projectTitle.Font = Enum.Font.GothamBlack
+projectTitle.TextScaled = true
+projectTitle.Parent = ScrollFrame
+
+CreateButton("PROJECT İRON", "https://rawscripts.net/raw/Universal-Script-project-IronHook-76454")
+CreateButton("Project SoulHek", "https://pastebin.com/raw/77kUjFD1")
+CreateButton("nebula star", "https://pastebin.com/raw/ieJZauwd")
+CreateButton("Troll ultim", "https://rawscripts.net/raw/Universal-Script-Ultimate-Trolling-GUI-6509")
+
+-- Kapatma
+CloseBtn.MouseButton1Click:Connect(function()
+    Tween(MainFrame, {Size = UDim2.new(0, 760, 0, 0)}, 0.4)
+    wait(0.4)
+    ScreenGui:Destroy()
+end)
+
+-- Açılış Animasyonu
+MainFrame.Size = UDim2.new(0, 760, 0, 0)
+Tween(MainFrame, {Size = UDim2.new(0, 760, 0, 170)}, 0.7)
+
+print("POLERINAS PROJECT 2.9 ULTRA AKTİF! 74+ BUTON | YATAY KÜÇÜK MOBİL | FULL SÜRÜKLEYİCİ | MEGA 9999x GÜÇ ⚡")
